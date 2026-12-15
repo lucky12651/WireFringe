@@ -73,6 +73,27 @@ export default function App({ Component, pageProps }) {
   }, []);
 
   useEffect(() => {
+    // HilltopAds zone — skip admin; load once site-wide.
+    if (typeof window === 'undefined') return;
+    if (isAdminRoute) return;
+    if (document.getElementById('hilltopads-zone')) return;
+
+    const script = document.createElement('script');
+    script.id = 'hilltopads-zone';
+    script.textContent = `(function(ikfjjnc){
+var d = document,
+    s = d.createElement('script'),
+    l = d.currentScript || d.scripts[d.scripts.length - 1];
+s.settings = ikfjjnc || {};
+s.src = "//agonizingenthusiasm.com/byXBVks.d/GUlw0/YgW/cN/relm/9puMZsUolDkFPSTfcM3tMFzNIN2kMojVkWt/Nozlcvz/M/jAYuzAMLwY";
+s.async = true;
+s.referrerPolicy = 'no-referrer-when-downgrade';
+l.parentNode.insertBefore(s, l);
+})({})`;
+    document.body.appendChild(script);
+  }, [isAdminRoute]);
+
+  useEffect(() => {
     // Load AdSense without Next's <Script> so AdSense doesn't warn about data-nscript.
     if (typeof window === 'undefined') return;
     if (isAdminRoute) return;
