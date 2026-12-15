@@ -6,6 +6,10 @@ export default function Document() {
       <Head>
         <meta charSet="UTF-8" />
         <meta name="theme-color" content="#000000" />
+        <meta
+          name="12e165a78594e61a812782d1dceb9b7dc60b4f04"
+          content="12e165a78594e61a812782d1dceb9b7dc60b4f04"
+        />
         <link rel="icon" href="/favicon.ico" sizes="any" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
